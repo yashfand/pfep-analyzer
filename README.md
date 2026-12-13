@@ -1,4 +1,28 @@
 # PFEP Analyzer
+
+### Full-scale synthetic example
+
+[Eight inputs](scale/inputs) · [Ten reports](scale/outputs) · [Row counts](scale/counts.json) · [Generator](scale/generate.js)
+
+A fictional bicycle factory has 16 stations and 16,000 component IDs. The BOM has 22,540 rows. Filtering out 120 rows with inactive parents leaves 22,420 active traces. A trace links a component to a parent. Multiple parents can use the same component at the same station.
+
+**Follow one exception** — F0 appears under an unmapped assembly and two mapped stations. Compare the BOM, routing and center mapping with the Active PFEP report. A historical proposal alone never counts as an active plan.
+
+The generator creates all eight sources in memory, then derives the reports from them. Warehouse and kit destinations are checked against the bin reference. Parent Overflow lists additional traces beyond the first per part and station. All identifiers, volumes and rules are illustrative. CSVs stand in for database and spreadsheet exports.
+
+After downloading and extracting the repository, run from its root:
+
+```sh
+node scale/generate.js --verify
+python -m pip install openpyxl
+python scale/export.py
+```
+
+The Node check compares the committed CSVs with a fresh run. Omit --verify to replace the CSVs and count manifest. The Python exporter reads those CSVs and creates outputs/PFEP.xlsx and outputs/analysis.sqlite inside scale. It checks the row count for every worksheet. Use only the supplied synthetic files.
+
+---
+
+## Small interactive walkthrough
 **Plan for Every Part · Python + SQLite · Synthetic bicycle assembly**
 
 A bolt is delivered to Steering and Frame. A lookup by part number finds a valid Kanban plan at Steering. Frame still has no delivery plan. This example shows how checking each **part and station together** exposes that gap.

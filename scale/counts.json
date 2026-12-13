@@ -1,0 +1,20 @@
+{
+  "inputs/bom.csv": 22540,
+  "inputs/routing.csv": 49,
+  "inputs/mapping.csv": 16,
+  "inputs/parts.csv": 16049,
+  "inputs/warehouse.csv": 7980,
+  "inputs/kits.csv": 2652,
+  "inputs/bins.csv": 8976,
+  "inputs/history.csv": 11424,
+  "outputs/SAP EWM PFEP.csv": 11091,
+  "outputs/Updated PFEP data.csv": 22540,
+  "outputs/Active PFEP.csv": 22420,
+  "outputs/Unmapped WorkCenters.csv": 2000,
+  "outputs/Parent Overflow.csv": 140,
+  "outputs/KANBAN Discrepancies.csv": 441,
+  "outputs/DESBIN Discrepancies.csv": 432,
+  "outputs/KITTING Discrepancies.csv": 429,
+  "outputs/JDE_PS Discrepancies.csv": 89,
+  "outputs/SAP Not In PFEP.csv": 24
+}
